@@ -97,6 +97,7 @@ A title that describes the applet
 | `status`                                                                                                                            | The status of the applet. Can be `unreviewed`, `in-review` or `reviewed`                     | `unreviewed` |
 | `width`                                                                                                                             | The width of the applet in pixels                                                            | 100%         |
 | `height`                                                                                                                            | The height of the applet in pixels                                                           | 400px        |
+| `class`                                                                                                                             | CSS classes (e.g. `dark-light`) set on the applet. The image shown in the print version (and in tooltips) gets the same classes | None         |
 
 > [!NOTE]
 > If the `fig` parameter is not defined, the code will insert the image provided by the applet itself as a fallback.

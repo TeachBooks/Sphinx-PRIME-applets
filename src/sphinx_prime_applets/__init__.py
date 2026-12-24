@@ -148,7 +148,8 @@ class AppletDirective(MetadataFigure):
             iframe_class = str(iframe_class)
 
         self.arguments = [fig]
-        self.options["class"] = ["applet-print-figure"]
+        # The print image inherits the iframe classes, so both are styled alike
+        self.options["class"] = ["applet-print-figure"] + iframe_class.split()
 
         metadata = getattr(config, 'prime_applets_metadata', True) if config else True
         if metadata:
@@ -265,6 +266,16 @@ def write_css(app: Sphinx,exc):
 
 .applet iframe {
   border-radius: 10px;
+}
+
+/* Tooltips (e.g. sphinx-tippy) show the print image instead of the applet,
+   independent of which other classes the image has */
+.tippy-box .applet {
+  display: none;
+}
+
+.tippy-box .applet-print-figure {
+  display: initial;
 }
 
 @media print {
