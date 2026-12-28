@@ -210,7 +210,7 @@ class AppletDirective(MetadataFigure):
             [f"{key}={quote(value)}" for key, value in params_dict.items()]
         )
         style = generate_style(
-            self.options.get("width", None), self.options.get("height", None)
+            self.options.get("height", None), self.options.get("width", None)
         )
 
         full_url = f'{base_url}{url}{"?" if params else ""}{params}'
@@ -257,7 +257,6 @@ def write_css(app: Sphinx,exc):
 
 .applet * {
   width: 100%;
-  height: 500px; /* TODO: subject for discussion */
 }
 
 .applet-print-figure {
@@ -265,6 +264,7 @@ def write_css(app: Sphinx,exc):
 }
 
 .applet iframe {
+  height: 100%; /* follows the wrapper, which defaults to 500px and is overridable via :height: */
   border-radius: 10px;
 }
 
